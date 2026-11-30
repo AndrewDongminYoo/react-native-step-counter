@@ -38,7 +38,7 @@ lint:
   enabled:
     - actionlint@1.7.12
     - checkov@3.4.11
-    - eslint@10.15.0
+    - eslint@10.16.0
     - git-diff-check
     - ktlint@1.8.0
     - markdownlint@0.50.1
