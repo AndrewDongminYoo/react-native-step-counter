@@ -88,6 +88,7 @@
     "@babel/core": "^7.29.7",
     "@jest/reporters@npm:30.5.2/glob": "^14.0.6",
     "@typescript-eslint/typescript-estree@npm:8.72.0/minimatch": "^11.0.8",
+    "babel-plugin-istanbul@npm:6.1.1/test-exclude": "^7.0.2",
     "baseline-browser-mapping": "^2.11.0",
     "basic-ftp": "^6.2.3",
     "brace-expansion@npm:^1.1.7": "npm:^1.1.21",
