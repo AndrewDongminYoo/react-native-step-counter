@@ -6,7 +6,7 @@ updates:
       - /.github/actions/setup
     schedule:
       interval: weekly
-      day: monday
+      day: thursday
       timezone: Asia/Seoul
     open-pull-requests-limit: 3
     groups:
@@ -64,7 +64,7 @@ updates:
       - /example/android
     schedule:
       interval: weekly
-      day: monday
+      day: tuesday
       timezone: Asia/Seoul
     open-pull-requests-limit: 2
     ignore:
@@ -124,7 +124,7 @@ updates:
     directory: /example
     schedule:
       interval: weekly
-      day: monday
+      day: wednesday
       timezone: Asia/Seoul
     open-pull-requests-limit: 2
     groups:
