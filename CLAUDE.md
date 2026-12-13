@@ -68,8 +68,8 @@ Config in `.release-it.json`. Uses `@release-it/conventional-changelog` with con
 
 ### JavaScript Layer (`src/`)
 
-- **`src/NativeStepCounter.ts`** — TurboModule spec definition. Defines the `Spec` interface registered as `"StepCounter"` via `TurboModuleRegistry.getEnforcing`. Exports `StepCountData` type and constants (`NAME`, `VERSION`, `eventName`).
-- **`src/index.tsx`** — Public API. Uses the native module’s generated Codegen event subscriptions and exposes:
+- **`src/NativeStepCounter.ts`** — TurboModule spec definition. Defines the `Spec` interface registered as `"StepCounter"` via `TurboModuleRegistry.get`. Exports `StepCountData` type and constants (`NAME`, `VERSION`, `eventName`).
+- **`src/index.tsx`** — Public API. Verifies native `"StepCounter"` registration on import with platform-specific linking and Expo Go diagnostics, uses the native module’s generated Codegen event subscriptions, and exposes:
   - `isStepCountingSupported()` → Promise with `{ supported, granted }`
   - `startStepCounterUpdate(start, callback, onError?)` → returns an owned `EventSubscription`; removing the current handle stops native producers, while stale or repeated removal cannot stop a replacement; the optional error callback receives only that session’s errors
   - `stopStepCounterUpdate()` → removes only the subscription created by the most recent `startStepCounterUpdate` (tracked as `_activeSubscription`) and stops native updates; external listeners are left intact
@@ -103,7 +103,7 @@ Config in `.release-it.json`. Uses `@release-it/conventional-changelog` with con
 
 ## Testing
 
-Jest is configured in `jest.config.js` (preset: `@react-native/jest-preset`). `jest.setup.ts` mocks `TurboModuleRegistry.getEnforcing` globally, returning stubs for all native methods. Tests live under `src/__tests__/` (`index.test.ts`) and `example/src/__tests__/` (`App.test.tsx`, `LogCat.test.tsx`) — a single root Jest run covers both.
+Jest is configured in `jest.config.js` (preset: `@react-native/jest-preset`). `jest.setup.ts` mocks `TurboModuleRegistry.get` and `TurboModuleRegistry.getEnforcing` globally, returning stubs for native modules. Tests live under `src/__tests__/` (`index.test.ts`, `missing-module.test.ts`, `payload-contract.test.ts`, `session-errors.test.ts`) and `example/src/__tests__/` (`App.test.tsx`, `LogCat.test.tsx`, `permission.test.ts`, `benchmark.test.ts`) — a single root Jest run covers both.
 
 The `jest-config` package is used in `jest.config.js` for default `moduleFileExtensions`. `modulePathIgnorePatterns` excludes `example/node_modules` and `lib/`.
 

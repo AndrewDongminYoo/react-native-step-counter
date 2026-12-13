@@ -15,33 +15,45 @@ it("scopes error delivery to a unique session and removes owned error listeners"
       return { remove };
     }),
   };
-  jest.isolateModules(() => {
-    (TurboModuleRegistry.getEnforcing as jest.Mock).mockReturnValue(native);
-    const api = require("../index");
-    const first = jest.fn();
-    const second = jest.fn();
-    api.startStepCounterUpdate(new Date(1700000000000), jest.fn(), first);
-    expect(native.startStepCounterUpdateWithSession).toHaveBeenCalledTimes(1);
-    const firstId = native.startStepCounterUpdateWithSession.mock.calls[0]![1];
-    const handle = api.startStepCounterUpdate(new Date(1700000000000), jest.fn(), second);
-    const secondId = native.startStepCounterUpdateWithSession.mock.calls[1]![1];
-    expect(firstId).not.toBe(secondId);
-    const error = {
-      code: "REGISTRATION_FAILED",
-      message: "failed",
-      platform: "android",
-      sessionId: firstId,
-      operation: "start",
-      fatal: true,
-    };
-    errors.forEach((callback) => callback(error));
-    expect(first).not.toHaveBeenCalled();
-    expect(second).not.toHaveBeenCalled();
-    errors.forEach((callback) => callback({ ...error, sessionId: secondId }));
-    expect(second).toHaveBeenCalledTimes(1);
-    handle.remove();
-    expect(removals.every((remove) => remove.mock.calls.length === 1)).toBe(true);
-  });
+  const getMock = TurboModuleRegistry.get as jest.Mock;
+  const defaultGet = getMock.getMockImplementation();
+  try {
+    jest.isolateModules(() => {
+      getMock.mockImplementation((name: string) =>
+        name === "StepCounter" ? native : defaultGet?.(name)
+      );
+      const api = require("../index");
+      const first = jest.fn();
+      const second = jest.fn();
+      api.startStepCounterUpdate(new Date(1700000000000), jest.fn(), first);
+      expect(native.startStepCounterUpdateWithSession).toHaveBeenCalledTimes(1);
+      const firstId = native.startStepCounterUpdateWithSession.mock.calls[0]![1];
+      const handle = api.startStepCounterUpdate(new Date(1700000000000), jest.fn(), second);
+      const secondId = native.startStepCounterUpdateWithSession.mock.calls[1]![1];
+      expect(firstId).not.toBe(secondId);
+      const error = {
+        code: "REGISTRATION_FAILED",
+        message: "failed",
+        platform: "android",
+        sessionId: firstId,
+        operation: "start",
+        fatal: true,
+      };
+      errors.forEach((callback) => callback(error));
+      expect(first).not.toHaveBeenCalled();
+      expect(second).not.toHaveBeenCalled();
+      errors.forEach((callback) => callback({ ...error, sessionId: secondId }));
+      expect(second).toHaveBeenCalledTimes(1);
+      handle.remove();
+      expect(removals.every((remove) => remove.mock.calls.length === 1)).toBe(true);
+    });
+  } finally {
+    if (defaultGet) {
+      getMock.mockImplementation(defaultGet);
+    } else {
+      getMock.mockReset();
+    }
+  }
 });
 
 it("rolls back listeners when session error subscription throws", () => {
@@ -56,11 +68,23 @@ it("rolls back listeners when session error subscription throws", () => {
       throw failure;
     }),
   };
-  jest.isolateModules(() => {
-    (TurboModuleRegistry.getEnforcing as jest.Mock).mockReturnValue(native);
-    const api = require("../index");
-    expect(() => api.startStepCounterUpdate(new Date(), jest.fn(), jest.fn())).toThrow(failure);
-    expect(remove).toHaveBeenCalledTimes(1);
-    expect(native.startStepCounterUpdateWithSession).not.toHaveBeenCalled();
-  });
+  const getMock = TurboModuleRegistry.get as jest.Mock;
+  const defaultGet = getMock.getMockImplementation();
+  try {
+    jest.isolateModules(() => {
+      getMock.mockImplementation((name: string) =>
+        name === "StepCounter" ? native : defaultGet?.(name)
+      );
+      const api = require("../index");
+      expect(() => api.startStepCounterUpdate(new Date(), jest.fn(), jest.fn())).toThrow(failure);
+      expect(remove).toHaveBeenCalledTimes(1);
+      expect(native.startStepCounterUpdateWithSession).not.toHaveBeenCalled();
+    });
+  } finally {
+    if (defaultGet) {
+      getMock.mockImplementation(defaultGet);
+    } else {
+      getMock.mockReset();
+    }
+  }
 });

@@ -58,15 +58,27 @@ function makeNativeMock(overrides: Partial<NativeMock> = {}): NativeMock {
 
 /**
  * Load a fresh copy of src/index via jest.isolateModules so that
- * TurboModuleRegistry.getEnforcing returns `nativeMock` when the module
+ * TurboModuleRegistry.get("StepCounter") returns `nativeMock` when the module
  * initialises its StepCounter reference.
  */
 function loadModule(nativeMock: NativeMock): typeof import("../index") {
   let mod: typeof import("../index") | undefined;
-  jest.isolateModules(() => {
-    (TurboModuleRegistry.getEnforcing as jest.Mock).mockReturnValue(nativeMock);
-    mod = require("../index") as typeof import("../index");
-  });
+  const getMock = TurboModuleRegistry.get as jest.Mock;
+  const defaultGet = getMock.getMockImplementation();
+  try {
+    jest.isolateModules(() => {
+      getMock.mockImplementation((name: string) =>
+        name === "StepCounter" ? nativeMock : defaultGet?.(name)
+      );
+      mod = require("../index") as typeof import("../index");
+    });
+  } finally {
+    if (defaultGet) {
+      getMock.mockImplementation(defaultGet);
+    } else {
+      getMock.mockReset();
+    }
+  }
   if (!mod) throw new Error("isolateModules did not load the module");
   return mod;
 }
@@ -557,30 +569,42 @@ describe("startStepCounterUpdate", () => {
   });
 
   it("preserves external listeners after owned remove, stop and replacement", () => {
-    jest.isolateModules(() => {
-      const nativeMock = makeNativeMock();
-      (TurboModuleRegistry.getEnforcing as jest.Mock).mockReturnValue(nativeMock);
-      const mod = require("../index") as typeof import("../index");
-      const debug = jest.fn();
-      const external = nativeMock.onStepCounterUpdate(debug);
-      const callback = jest.fn();
-      const old = mod.startStepCounterUpdate(new Date(), callback);
-      old.remove();
-      nativeMock.emitUpdate(stepData(1, 1000));
-      expect(callback).not.toHaveBeenCalled();
-      expect(debug).toHaveBeenCalledTimes(1);
-      mod.startStepCounterUpdate(new Date(), callback);
-      const current = mod.startStepCounterUpdate(new Date(), callback);
-      old.remove();
-      nativeMock.emitUpdate(stepData(2, 2000));
-      expect(callback).toHaveBeenCalledTimes(1);
-      mod.stopStepCounterUpdate();
-      current.remove();
-      nativeMock.emitUpdate(stepData(3, 3000));
-      expect(callback).toHaveBeenCalledTimes(1);
-      expect(debug).toHaveBeenCalledTimes(3);
-      external.remove();
-    });
+    const getMock = TurboModuleRegistry.get as jest.Mock;
+    const defaultGet = getMock.getMockImplementation();
+    try {
+      jest.isolateModules(() => {
+        const nativeMock = makeNativeMock();
+        getMock.mockImplementation((name: string) =>
+          name === "StepCounter" ? nativeMock : defaultGet?.(name)
+        );
+        const mod = require("../index") as typeof import("../index");
+        const debug = jest.fn();
+        const external = nativeMock.onStepCounterUpdate(debug);
+        const callback = jest.fn();
+        const old = mod.startStepCounterUpdate(new Date(), callback);
+        old.remove();
+        nativeMock.emitUpdate(stepData(1, 1000));
+        expect(callback).not.toHaveBeenCalled();
+        expect(debug).toHaveBeenCalledTimes(1);
+        mod.startStepCounterUpdate(new Date(), callback);
+        const current = mod.startStepCounterUpdate(new Date(), callback);
+        old.remove();
+        nativeMock.emitUpdate(stepData(2, 2000));
+        expect(callback).toHaveBeenCalledTimes(1);
+        mod.stopStepCounterUpdate();
+        current.remove();
+        nativeMock.emitUpdate(stepData(3, 3000));
+        expect(callback).toHaveBeenCalledTimes(1);
+        expect(debug).toHaveBeenCalledTimes(3);
+        external.remove();
+      });
+    } finally {
+      if (defaultGet) {
+        getMock.mockImplementation(defaultGet);
+      } else {
+        getMock.mockReset();
+      }
+    }
   });
 
   it("throws an UnavailabilityError when the native method is absent", () => {

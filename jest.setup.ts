@@ -31,36 +31,7 @@ jest.mock("react-native/Libraries/TurboModule/TurboModuleRegistry", () => {
       }
     );
 
-  return {
-    // get() feeds internal RN modules (Keyboard, NativeAnimated, DeviceInfo, …).
-    get: jest.fn().mockImplementation(() => makeAnyMock()),
-
-    // getEnforcing() is used by our StepCounter library and NativeDeviceInfo.
-    // The stub includes getConstants (for DeviceInfo) plus all StepCounter methods.
-    getEnforcing: jest.fn().mockReturnValue({
-      getConstants: jest.fn().mockReturnValue({
-        Dimensions: {
-          screen: { width: 375, height: 667, scale: 1, fontScale: 1 },
-          window: { width: 375, height: 667, scale: 1, fontScale: 1 },
-        },
-      }),
-      onStepCounterUpdate: jest.fn(() => ({ remove: jest.fn() })),
-      onStepDetected: jest.fn(() => ({ remove: jest.fn() })),
-      onErrorOccurred: jest.fn(() => ({ remove: jest.fn() })),
-      onStepsSensorInfo: jest.fn(() => ({ remove: jest.fn() })),
-      isStepCountingSupported: jest.fn(),
-      startStepCounterUpdate: jest.fn(),
-      stopStepCounterUpdate: jest.fn(),
-      isSupported: jest.fn(),
-      startObserving: jest.fn(),
-      stopObserving: jest.fn(),
-    }),
-  };
-});
-
-beforeEach(() => {
-  // Reset to a fresh stub before every test so call counts start at zero.
-  (TurboModuleRegistry.getEnforcing as jest.Mock).mockReturnValue({
+  const makeStepCounterMock = () => ({
     getConstants: jest.fn().mockReturnValue({
       Dimensions: {
         screen: { width: 375, height: 667, scale: 1, fontScale: 1 },
@@ -73,9 +44,72 @@ beforeEach(() => {
     onStepsSensorInfo: jest.fn(() => ({ remove: jest.fn() })),
     isStepCountingSupported: jest.fn(),
     startStepCounterUpdate: jest.fn(),
+    startStepCounterUpdateWithSession: jest.fn(),
     stopStepCounterUpdate: jest.fn(),
     isSupported: jest.fn(),
     startObserving: jest.fn(),
     stopObserving: jest.fn(),
   });
+
+  const defaultStepCounterMock = makeStepCounterMock();
+
+  return {
+    // get() feeds internal RN modules (Keyboard, NativeAnimated, DeviceInfo, …)
+    // and our StepCounter native spec lookup.
+    get: jest
+      .fn()
+      .mockImplementation((name: string) =>
+        name === "StepCounter" ? defaultStepCounterMock : makeAnyMock()
+      ),
+
+    // getEnforcing() is used by internal RN modules such as NativeDeviceInfo.
+    getEnforcing: jest.fn().mockReturnValue(makeStepCounterMock()),
+  };
+});
+
+beforeEach(() => {
+  // Reset to a fresh stub before every test so call counts start at zero.
+  const stepCounterStub = {
+    getConstants: jest.fn().mockReturnValue({
+      Dimensions: {
+        screen: { width: 375, height: 667, scale: 1, fontScale: 1 },
+        window: { width: 375, height: 667, scale: 1, fontScale: 1 },
+      },
+    }),
+    onStepCounterUpdate: jest.fn(() => ({ remove: jest.fn() })),
+    onStepDetected: jest.fn(() => ({ remove: jest.fn() })),
+    onErrorOccurred: jest.fn(() => ({ remove: jest.fn() })),
+    onStepsSensorInfo: jest.fn(() => ({ remove: jest.fn() })),
+    isStepCountingSupported: jest.fn(),
+    startStepCounterUpdate: jest.fn(),
+    startStepCounterUpdateWithSession: jest.fn(),
+    stopStepCounterUpdate: jest.fn(),
+    isSupported: jest.fn(),
+    startObserving: jest.fn(),
+    stopObserving: jest.fn(),
+  };
+
+  const makeAnyMock = () =>
+    new Proxy(
+      {
+        getConstants: jest.fn().mockReturnValue({
+          Dimensions: {
+            screen: { width: 375, height: 667, scale: 1, fontScale: 1 },
+            window: { width: 375, height: 667, scale: 1, fontScale: 1 },
+          },
+        }),
+      },
+      {
+        get(target, prop: string | symbol) {
+          if (prop in target) return target[prop as keyof typeof target];
+          if (typeof prop === "string") return jest.fn();
+          return undefined;
+        },
+      }
+    );
+
+  (TurboModuleRegistry.get as jest.Mock).mockImplementation((name: string) =>
+    name === "StepCounter" ? stepCounterStub : makeAnyMock()
+  );
+  (TurboModuleRegistry.getEnforcing as jest.Mock).mockReturnValue(stepCounterStub);
 });
