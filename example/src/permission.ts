@@ -7,7 +7,7 @@ import {
   type RationaleObject,
 } from "react-native-permissions";
 import { AppState, Platform } from "react-native";
-import appInformation from "../package.json";
+import { displayName as appName } from "../app.json";
 
 const activityRecognition = PERMISSIONS.ANDROID.ACTIVITY_RECOGNITION;
 const motion = PERMISSIONS.IOS.MOTION;
@@ -24,7 +24,6 @@ const permissionNames: Record<Permission, string> = {
  */
 const getRational = (permission: Permission): RationaleObject => {
   const data = permissionNames[permission];
-  const appName = appInformation.name;
   return {
     title: `"${data}" Permission`,
     message: `"${appName}" needs access to your ${data.toLowerCase()} data.`,
