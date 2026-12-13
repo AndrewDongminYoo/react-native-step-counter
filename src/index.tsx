@@ -11,22 +11,19 @@ import StepCounterModule, {
 } from "./NativeStepCounter";
 import { Platform } from "react-native";
 
-/* A way to check if the module is linked. */
 const LINKING_ERROR =
-  "The package 'react-native-step-counter-newarch' doesn't seem to be linked. Make sure: \n\n" +
+  `The native TurboModule '${NAME}' from 'react-native-step-counter-newarch' is not registered. Make sure:\n\n` +
   Platform.select({
-    ios: "- You have run `pod install` in the `ios` directory and then clean, rebuild and re-run the app. You may also need to re-open Xcode to get the new pods.\n",
+    ios: "- On iOS, run `pod install` in the `ios` directory, then clean and rebuild the app (re-open Xcode if needed).\n",
     android:
-      "- You have the Android development environment set up: `https://reactnative.dev/docs/environment-setup.`",
+      "- On Android, ensure your Android development environment is configured (https://reactnative.dev/docs/environment-setup) and rebuild the Android app.\n",
     default: "",
   }) +
-  '- Use the "npx react-native clean" command to clean up the module\'s cache and select the ' +
-  '"watchman", "yarn", "metro", "android", "npm" options with comma-separated. ' +
-  "Re-Install packages and re-build the app again ." +
-  "- You rebuilt the app after installing the package\n" +
-  "- You are not using Expo Go\n" +
-  "If none of these fix the issue, please open an issue on the Github repository: " +
-  "https://github.com/AndrewDongminYoo/react-native-step-counter`";
+  "- You rebuilt the native app after installing the package with React Native New Architecture (TurboModules) enabled.\n" +
+  "- You are not running in an unsupported host such as Expo Go; use a custom development build or bare React Native app.\n" +
+  "- If stale caches persist, run `npx react-native clean`, reinstall dependencies, and rebuild the app.\n\n" +
+  "If none of these resolve the issue, please open an issue on the GitHub repository: " +
+  "https://github.com/AndrewDongminYoo/react-native-step-counter";
 
 export interface ParsedStepCountData {
   dailyGoal: string;
@@ -38,28 +35,11 @@ export interface ParsedStepCountData {
   distance: string;
 }
 
-/**
- * A module that allows you to get the step count data.
- * `CMStepCounter` is deprecated in iOS 8.0. Used `CMPedometer` instead.
- * floorsAscended - The number of floors ascended during the time period. iOS Only.
- * floorsDescended - The number of floors descended during the time period. iOS Only.
- * counterType - The type of counter used to count the steps.
- * @throws {Error} LINKING_ERROR - Throws Error If global variable turboModuleProxy is undefined.
- * @example
- * import { StepCounter } from 'react-native-step-counter-newarch';
- */
-const StepCounter = (
-  StepCounterModule
-    ? StepCounterModule
-    : new Proxy(
-        {},
-        {
-          get() {
-            throw new Error(LINKING_ERROR);
-          },
-        }
-      )
-) as Spec;
+if (!StepCounterModule) {
+  throw new Error(LINKING_ERROR);
+}
+
+const StepCounter: Spec = StepCounterModule;
 
 /** Subscribe without owning or starting native sensors. Remove the returned listener on cleanup. */
 export const onStepCounterUpdate: Spec["onStepCounterUpdate"] = (listener) =>

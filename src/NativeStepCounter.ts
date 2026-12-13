@@ -94,4 +94,4 @@ export interface Spec extends TurboModule {
   readonly onStepsSensorInfo: CodegenTypes.EventEmitter<StepsSensorInfo>;
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>("StepCounter");
+export default TurboModuleRegistry.get<Spec>("StepCounter");

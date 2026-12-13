@@ -75,7 +75,7 @@ for (const scenario of traces.scenarios) {
 
 test("long teardown trace detaches the owned event source", () => {
   const listeners = new Set<(data: StepCountData) => void>();
-  jest.mocked(StepCounter.onStepCounterUpdate).mockImplementation((listener) => {
+  jest.mocked(StepCounter!.onStepCounterUpdate).mockImplementation((listener) => {
     listeners.add(listener);
     return {
       remove: () => {

@@ -8,7 +8,7 @@ describe("native payload contract", () => {
   it("delivers nullable native metrics to raw callbacks unchanged", () => {
     const callback = jest.fn();
     startStepCounterUpdate(new Date(1700000000000), callback);
-    const subscribe = StepCounter.onStepCounterUpdate as jest.Mock;
+    const subscribe = StepCounter?.onStepCounterUpdate as jest.Mock;
     const receive = subscribe.mock.calls.at(-1)?.[0] as (data: unknown) => void;
     receive(fixtures[0]);
     expect(callback).toHaveBeenCalledWith(fixtures[0]);
