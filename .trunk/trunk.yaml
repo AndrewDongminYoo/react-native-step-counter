@@ -7,7 +7,7 @@ cli:
 plugins:
   sources:
     - id: trunk
-      ref: v1.11.0-fork.4
+      ref: v1.11.0-fork.6
       uri: https://github.com/AndrewDongminYoo/trunk-plugins
 # Many linters and tools depend on runtimes - configure them here. (https://docs.trunk.io/runtimes)
 runtimes:
@@ -44,7 +44,7 @@ lint:
     - markdownlint@0.50.1
     - osv-scanner@2.7.1
     - oxipng@10.2.1
-    - pinact@4.1.1!
+    - pinact@5.0.2
     - prettier@3.10.2
     - taplo@0.10.0
     - trivy@0.77.0
