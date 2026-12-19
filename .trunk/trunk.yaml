@@ -2,7 +2,7 @@
 # To learn more about the format of this file, see https://docs.trunk.io/reference/trunk-yaml
 version: 0.1
 cli:
-  version: 1.29.0
+  version: 1.31.0
 # Trunk provides extensibility via plugins. (https://docs.trunk.io/plugins)
 plugins:
   sources:
@@ -14,7 +14,7 @@ runtimes:
   enabled:
     - go@1.21.0
     - java@13.0.11
-    - node@22.16.0
+    - node@22.18.0
     - python@3.14.4
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
@@ -37,18 +37,18 @@ lint:
       paths: [.github/**/*.md]
   enabled:
     - actionlint@1.7.12
-    - checkov@3.4.14
-    - eslint@10.16.0
+    - checkov@3.4.15
+    - eslint@10.17.0
     - git-diff-check
-    - ktlint@1.8.0
+    - ktlint@2.0.0
     - markdownlint@0.50.1
-    - osv-scanner@2.7.1
+    - osv-scanner@2.8.0
     - oxipng@10.2.1
     - pinact@5.0.2
-    - prettier@3.10.2
+    - prettier@3.10.3
     - taplo@0.10.0
     - trivy@0.77.0
-    - trufflehog@3.100.1
+    - trufflehog@3.100.2
     - yamllint@1.38.0
 actions:
   enabled:
