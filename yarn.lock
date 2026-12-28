@@ -4520,13 +4520,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"abs-svg-path@npm:^0.1.1":
-  version: 0.1.1
-  resolution: "abs-svg-path@npm:0.1.1"
-  checksum: 10c0/aa763f3843cd4d7c3eabcddc91834ab27def4c1f470b98a3bf01ebe82928629c5aeaa97766252781449e0c722e1785f8e512fea79f86d3d10f8eca220d6aa292
-  languageName: node
-  linkType: hard
-
 "accepts@npm:^2.0.0":
   version: 2.0.0
   resolution: "accepts@npm:2.0.0"
@@ -5561,7 +5554,7 @@ __metadata:
     react: "npm:19.3.1"
     react-native: "npm:0.88.0"
     react-native-builder-bob: "npm:^0.44.0"
-    react-native-circular-progress-indicator: "npm:^4.4.2"
+    react-native-circular-progress-indicator: "npm:^5.0.0"
     react-native-monorepo-config: "npm:^0.4.0"
     react-native-permissions: "npm:^5.6.3"
     react-native-reanimated: "npm:^4.7.1"
@@ -9650,15 +9643,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"normalize-svg-path@npm:^1.0.1":
-  version: 1.1.0
-  resolution: "normalize-svg-path@npm:1.1.0"
-  dependencies:
-    svg-arc-to-cubic-bezier: "npm:^3.0.0"
-  checksum: 10c0/2e24e1d0a9ca7f172cec161d9c14fef616c57040664d82f6077d97c42e6e8a113f288dc0cb55e19fc4873baa0c5ddc7857d24d4a1b6df594924451d1adbb1b41
-  languageName: node
-  linkType: hard
-
 "npm-run-path@npm:^4.0.1":
   version: 4.0.1
   resolution: "npm-run-path@npm:4.0.1"
@@ -10022,13 +10006,6 @@ __metadata:
   dependencies:
     protocols: "npm:^2.0.0"
   checksum: 10c0/05cf2425dea60b38afc37ab67e15ea1b6f24e258571ebe10d32dfff5a1a2ef8b16ee6d45260e25aecae31fd733df95d25cba35ac7f9d78b3454511c40d241770
-  languageName: node
-  linkType: hard
-
-"parse-svg-path@npm:^0.1.2":
-  version: 0.1.2
-  resolution: "parse-svg-path@npm:0.1.2"
-  checksum: 10c0/005af72d535f47bbe4673108e51d657b81cb19dcc4f10ab425dd9f824066ef300ddbc83640607ef318f853a9fce7065114705531dcf88fb87fe58c287b562f2b
   languageName: node
   linkType: hard
 
@@ -10422,17 +10399,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-circular-progress-indicator@npm:^4.4.2":
-  version: 4.4.2
-  resolution: "react-native-circular-progress-indicator@npm:4.4.2"
-  dependencies:
-    react-native-redash: "npm:*"
+"react-native-circular-progress-indicator@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "react-native-circular-progress-indicator@npm:5.0.0"
   peerDependencies:
-    react: ">=16.8.0"
-    react-native: ">=0.59.0"
-    react-native-reanimated: ">=2.2.0"
-    react-native-svg: ">=12.1.1"
-  checksum: 10c0/9dcdb95e0024faf5d29f094fc0293579522a29bf676e97a78444ff42f638204c499dc47db1c942fc8a177d008e539088bd5a39e674fdc4fa2470616c3984be46
+    react: ">=19.0.0"
+    react-native: ">=0.79.0"
+    react-native-reanimated: ">=4.1.0"
+    react-native-svg: ">=15.0.0"
+    react-native-worklets: ">=0.5.0"
+  checksum: 10c0/1109ab536fdea83d79aae0441f0c970ef9de677aa8dc7ce827881f6947afd37d51964ff60a2a327d09e7b3ef0505bdce1d06eece02efab143c1fe58ee822cec6
   languageName: node
   linkType: hard
 
@@ -10481,22 +10457,6 @@ __metadata:
     react-native: 0.87 - 0.89
     react-native-worklets: 0.15.x
   checksum: 10c0/45ffcb3ff4b3f8f9222c754f00c3831621df1c999b08a96e702ddfd13d45a8b658fe55fbc0275a1326fbc2ca4eb225a6095cacc209e84e239c3616d29e461cae
-  languageName: node
-  linkType: hard
-
-"react-native-redash@npm:*":
-  version: 18.1.5
-  resolution: "react-native-redash@npm:18.1.5"
-  dependencies:
-    abs-svg-path: "npm:^0.1.1"
-    normalize-svg-path: "npm:^1.0.1"
-    parse-svg-path: "npm:^0.1.2"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-    react-native-gesture-handler: "*"
-    react-native-reanimated: ">=2.0.0"
-  checksum: 10c0/a5c75da53ee88206632f42a1284a8e51002523dfc49fbbbb44c45c90c76c857b8b962ff8f6b980183fd1007d6f2fe309b0b49db059bbf5032271a322e74c2ef5
   languageName: node
   linkType: hard
 
@@ -11567,13 +11527,6 @@ __metadata:
   version: 1.0.0
   resolution: "supports-preserve-symlinks-flag@npm:1.0.0"
   checksum: 10c0/6c4032340701a9950865f7ae8ef38578d8d7053f5e10518076e6554a9381fa91bd9c6850193695c141f32b21f979c985db07265a758867bac95de05f7d8aeb39
-  languageName: node
-  linkType: hard
-
-"svg-arc-to-cubic-bezier@npm:^3.0.0":
-  version: 3.2.0
-  resolution: "svg-arc-to-cubic-bezier@npm:3.2.0"
-  checksum: 10c0/6dddbaff9defa55a891593b48ba6bd5f1b3c89d747cf818a8342ec4cac10b06de6cd37478dc9483cba5e8d1a7d3dac2d0bbab47858d207a2d1a6a61b5acdd442
   languageName: node
   linkType: hard
 
