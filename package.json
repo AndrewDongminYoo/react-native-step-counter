@@ -115,7 +115,6 @@
     "qs": "^6.16.0",
     "react-native-builder-bob@npm:0.44.1/glob": "^14.0.6",
     "shell-quote": "^1.11.0",
-    "tar": "^7.5.19",
     "test-exclude@npm:7.0.2/glob": "^14.0.6",
     "test-exclude@npm:7.0.2/minimatch": "^11.0.8",
     "undici@npm:7.24.5": "^7.28.0",
